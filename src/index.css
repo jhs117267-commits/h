@@ -1,0 +1,98 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    background-color: #191918;
+    color: #ecece9;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, "Helvetica Neue", Arial, sans-serif;
+  }
+}
+
+.font-kima-serif {
+  font-family: "Newsreader", "Instrument Serif", Georgia, Cambria, "Times New Roman", serif;
+}
+
+.app-drag {
+  -webkit-app-region: drag;
+}
+
+.app-no-drag {
+  -webkit-app-region: no-drag;
+}
+
+.mascot-stage {
+  perspective: 600px;
+}
+
+.mascot-gpu {
+  will-change: transform;
+  transform-style: preserve-3d;
+}
+
+/* Theme & font scale modifiers from Settings */
+.kima-theme-dark {
+  background-color: #191918;
+}
+
+.kima-theme-graphite {
+  background-color: #15171c;
+}
+
+.kima-theme-contrast {
+  background-color: #0e0e0d;
+}
+
+.kima-font-compact main {
+  font-size: 13.5px;
+}
+
+.kima-font-comfortable main {
+  font-size: 16px;
+}
+
+/* Custom dark scrollbar matching #191918 / #2e2e2c */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #2e2e2c #191918;
+}
+
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: #191918;
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #2e2e2c;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #3e3e3b;
+}

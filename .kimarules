@@ -1,0 +1,4 @@
+# KIMA Desktop Project Rules
+
+## Mandatory Token-Reduction & Obsidian Memory Rule
+Before scanning or reading code files in any new task, ALWAYS read `docs/KIMA_ARCHITECTURE_REPORT.md` and `docs/KIMA_Architecture.canvas` first to locate target files directly with minimal token usage, and update both files automatically after any architectural change.

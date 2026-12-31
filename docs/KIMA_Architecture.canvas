@@ -1,0 +1,20 @@
+{
+	"nodes":[
+		{"id":"group-frontend","type":"group","x":-620,"y":-320,"width":520,"height":420,"color":"4","label":"Frontend (React + Vite + Tailwind)"},
+		{"id":"group-electron","type":"group","x":-40,"y":-320,"width":520,"height":420,"color":"5","label":"Electron Main & Background Services"},
+		{"id":"group-engine","type":"group","x":-330,"y":160,"width":810,"height":260,"color":"2","label":"AI Engine, Tools & 3D/Game Pipeline"},
+		{"id":"node-frontend-core","type":"text","text":"### UI Shell\n- `src/App.tsx`\n- `src/components/Sidebar.tsx`\n- `src/components/TitleBar.tsx`\n- `src/components/SettingsModal.tsx`","x":-590,"y":-260,"width":220,"height":150},
+		{"id":"node-frontend-chat","type":"text","text":"### Chat & Composer\n- `src/components/PromptComposer.tsx`\n- `src/components/ChatView.tsx`\n- `src/components/ThinkingBlock.tsx`","x":-340,"y":-260,"width":220,"height":150},
+		{"id":"node-frontend-studio","type":"text","text":"### Studio & Workspaces\n- `KimaStudioPane.tsx` (Docs, Slides, Canvas, Diff)\n- `CodeWorkspacePane.tsx` (Git, Terminal, Browser)\n- `KimaVideoStudio.tsx`, `KimaSheetPane.tsx`, `KimaMindMapPane.tsx`","x":-590,"y":-80,"width":470,"height":140},
+		{"id":"node-electron-ipc","type":"text","text":"### Main & IPC\n- `electron/main.ts`\n- `electron/preload.ts`\n- `electron/storage.ts` (SQLite + FTS5)\n- `electron/auth/googleAuth.ts`","x":-10,"y":-260,"width":220,"height":150},
+		{"id":"node-electron-pulse","type":"text","text":"### Background & Tray\n- `KimaPulseMonitor` (`kimaPulseService.ts`)\n- `TrayManager` (`trayManager.ts`)\n- `KimaTaskScheduler` (`taskScheduler.ts`)","x":240,"y":-260,"width":220,"height":150},
+		{"id":"node-electron-packaging","type":"text","text":"### Packaging, Rules & Security\n- `package.json` (`electron-builder` -> `KIMA Setup.exe`)\n- `.kimarules` + `docs/` (Obsidian & Graphify Token Saver)\n- `privacySanitizer.ts` & `windowsControlService.ts` (`kima-control.exe`)","x":-10,"y":-80,"width":470,"height":140},
+		{"id":"node-engine-orch","type":"text","text":"### 4-Stage Orchestrator\n- `orchestrator.ts`\n- `apiStreamer.ts`\n- `stepPlanner.ts`\n- `codebaseIndexer.ts`","x":-300,"y":210,"width":240,"height":170},
+		{"id":"node-engine-tools","type":"text","text":"### Agent Tools & Hooks\n- `agentTools.ts`\n- `hooksEngine.ts` (Pre/Post/OnStop)\n- `mcpManager.ts` (Unity, Roblox, Google)","x":-30,"y":210,"width":230,"height":170},
+		{"id":"node-engine-3d","type":"text","text":"### 3D & Game Pipeline\n- `game3dPipeline.ts`\n- Blender Headless CLI (`kima_3d_pipeline`)\n- 4-Stage Competitive Visual Critic","x":230,"y":210,"width":230,"height":170}
+	],
+	"edges":[
+		{"id":"edge-ui-ipc","fromNode":"group-frontend","fromSide":"right","toNode":"group-electron","toSide":"left","label":"contextBridge IPC"},
+		{"id":"edge-ipc-engine","fromNode":"group-electron","fromSide":"bottom","toNode":"group-engine","toSide":"top","label":"Orchestrator & Tools"}
+	]
+}

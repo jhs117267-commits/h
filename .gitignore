@@ -1,0 +1,33 @@
+# Dependencies & Build Outputs
+node_modules/
+dist/
+dist-electron/
+release/
+out/
+.vite/
+electron/native/kima-control.exe
+
+# Local Environment & Secrets (NEVER commit .env)
+.env
+.env.local
+.env.production
+.env.*.local
+*.pem
+*.key
+*.pfx
+*.crt
+
+# SQLite Databases, Logs & Archives
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+*.log
+*.zip
+tmp/
+test-results/
+.kima-test-*/
+*_shots/
+docs/.obsidian/workspace.json

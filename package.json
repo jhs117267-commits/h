@@ -1,0 +1,78 @@
+{
+  "name": "kima-desktop",
+  "version": "0.1.0",
+  "description": "KIMA Desktop Application",
+  "author": "KIMA",
+  "main": "dist-electron/main.js",
+  "scripts": {
+    "dev": "concurrently -k -n vite,electron \"npm run dev:vite\" \"npm run dev:electron\"",
+    "dev:vite": "vite",
+    "dev:electron": "tsc -p tsconfig.electron.json && wait-on http://127.0.0.1:5173 && cross-env NODE_ENV=development electron .",
+    "build": "npm run build:renderer && npm run build:electron && npm run build:native",
+    "build:renderer": "vite build",
+    "build:electron": "tsc -p tsconfig.electron.json",
+    "dist:win": "npm run build && electron-builder --win --x64",
+    "build:native": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/build-native.ps1",
+    "typecheck": "tsc --noEmit && tsc -p tsconfig.electron.json --noEmit",
+    "start": "npm run build && electron ."
+  },
+  "build": {
+    "appId": "com.kima.desktop",
+    "productName": "KIMA",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**/*",
+      "dist-electron/**/*",
+      "assets/**/*",
+      "package.json",
+      "!**/.env",
+      "!**/.env.*"
+    ],
+    "extraResources": [
+      {
+        "from": "electron/native/kima-control.exe",
+        "to": "native/kima-control.exe"
+      }
+    ],
+    "win": {
+      "target": "nsis",
+      "icon": "assets/kima-icon.ico",
+      "artifactName": "KIMA Setup.exe"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "installerIcon": "assets/kima-icon.ico",
+      "uninstallerIcon": "assets/kima-icon.ico"
+    }
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.3",
+    "@types/pdf-parse": "^1.1.5",
+    "highlight.js": "^11.13.0",
+    "jszip": "^3.10.2",
+    "lucide-react": "^0.475.0",
+    "pdf-parse": "^1.1.1",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "react-markdown": "^10.1.0",
+    "remark-gfm": "^4.0.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.0.9",
+    "@types/node": "^22.13.5",
+    "@types/react": "^19.0.10",
+    "@types/react-dom": "^19.0.4",
+    "@vitejs/plugin-react": "^4.3.4",
+    "concurrently": "^9.1.2",
+    "cross-env": "^7.0.3",
+    "electron": "^35.0.0",
+    "electron-builder": "^26.18.0",
+    "tailwindcss": "^4.0.9",
+    "typescript": "^5.7.3",
+    "vite": "^6.2.0",
+    "wait-on": "^8.0.2"
+  }
+}
